@@ -33,16 +33,22 @@ export default function DemoBar({ current }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  // Guest: the button covers the decorative logo exactly. The logo is size-8 rounded-xl, 1rem in and
+  // 14px down (GuestHeader: pt-3 + centred in the h-9 ServiceButton row; Welcome: pt-3.5) inside the
+  // centred 440px guest frame, so track that frame's left edge. From sm up the frame floats in a padded
+  // margin, so the button moves out into that margin instead.
+  const place = guest ? 'top-3.5 left-[max(1rem,calc(50%_-_220px_+_1rem))] sm:top-4 sm:left-4 items-start' : 'right-4 bottom-4 items-end'
+
   return (
-    <div className={`fixed z-[55] ${guest ? 'top-3 left-3 items-start' : 'right-4 bottom-4 items-end'} flex flex-col gap-2`}>
+    <div className={`fixed z-[55] ${place} flex flex-col gap-2`}>
       <button
         ref={btnRef}
         type="button"
         aria-expanded={open}
         aria-controls="demo-panel"
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-2 rounded-full bg-ink-900 font-bold text-white shadow-lift hover:bg-ink-700 ${
-          guest ? 'order-first size-8 justify-center text-[11px]' : 'order-last px-4 py-2.5 text-xs'
+        className={`inline-flex items-center gap-2 bg-ink-900 font-bold text-white shadow-lift hover:bg-ink-700 ${
+          guest ? 'order-first size-8 justify-center rounded-xl text-[11px]' : 'order-last rounded-full px-4 py-2.5 text-xs'
         }`}
       >
         {open ? <X className="size-3.5" aria-hidden="true" /> : <SlidersHorizontal className="size-3.5" aria-hidden="true" />}
