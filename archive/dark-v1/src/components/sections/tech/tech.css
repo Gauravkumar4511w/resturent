@@ -1,0 +1,73 @@
+/* ------------------------------------------------------------------
+   TechStack — animated "packets" travelling along the architecture
+   diagram connectors. CSS only, compositor-friendly (transform/opacity).
+
+   .tech-run is a full-size layer laid over a connector track; it slides
+   by 100% of its own size, carrying a dot (.tech-dot, pinned at its
+   top-left) from one end of the track to the other. The track clips it.
+   Vertical on phones, horizontal from the `lg` breakpoint (64rem).
+   Reduced motion: the global rule in index.css collapses the animation,
+   and the packets are also hidden with `motion-reduce:hidden`.
+------------------------------------------------------------------- */
+
+.tech-run {
+  position: absolute;
+  inset: 0;
+  animation: tech-run-y 2.8s linear infinite;
+  will-change: transform;
+}
+
+/* server → screens broadcast travels the other way, offset in time */
+.tech-run--back {
+  animation-direction: reverse;
+  animation-delay: -1.4s;
+}
+
+.tech-run--late {
+  animation-delay: -0.7s;
+}
+
+.tech-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+@keyframes tech-run-y {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes tech-run-x {
+  0% {
+    transform: translateX(-6px);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .tech-run {
+    animation-name: tech-run-x;
+  }
+}

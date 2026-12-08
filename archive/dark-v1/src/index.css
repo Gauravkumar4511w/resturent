@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   EmberTable design tokens
+   Warm, high-contrast: deep charcoal grounds, burnt-orange accents,
+   clean cream cards.
+------------------------------------------------------------------- */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Charcoal grounds (page backgrounds, dark panels) */
+  --color-char-950: #0e0c0a;
+  --color-char-900: #15120f;
+  --color-char-850: #1b1714;
+  --color-char-800: #221d19;
+  --color-char-700: #2e2722;
+  --color-char-600: #3d342d;
+  --color-char-500: #5a4e44;
+
+  /* Burnt orange (accents, primary actions) */
+  --color-ember-200: #fbd3b0;
+  --color-ember-300: #f7b07a;
+  --color-ember-400: #f08a45;
+  --color-ember-500: #e2691e;
+  --color-ember-600: #c2531a;
+  --color-ember-700: #983f16;
+
+  /* Cream (cards, light surfaces, primary text on dark) */
+  --color-cream-50: #fffbf5;
+  --color-cream-100: #fbf3e6;
+  --color-cream-200: #f3e5cf;
+  --color-cream-300: #e7d2b1;
+  --color-cream-400: #cdb38c;
+
+  /* Status colours */
+  --color-herb-400: #8cc46a; /* ready / success */
+  --color-herb-500: #5fa83f;
+  --color-saffron-400: #f5b83d; /* cooking / warning */
+  --color-chili-400: #f0686c; /* HELP alerts */
+  --color-chili-500: #e5484d;
+  --color-chili-700: #b4282d; /* alert text on cream — passes AA at small sizes */
+
+  --animate-pulse-ring: pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-slide-in: slide-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(229 72 77 / 0.55); }
+    100% { box-shadow: 0 0 0 14px rgb(229 72 77 / 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-char-950);
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-char-950 font-sans text-cream-100 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ember-500);
+    color: var(--color-char-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ember-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Shared component classes — use these in every section so the page
+   reads as one system.
+------------------------------------------------------------------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply relative py-24 md:py-32;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.22em] text-ember-400 uppercase;
+  }
+  .h-display {
+    @apply font-display text-4xl leading-[1.04] font-semibold tracking-tight text-cream-50 sm:text-5xl md:text-6xl;
+  }
+  .h-card {
+    @apply font-display text-2xl font-semibold tracking-tight;
+  }
+  .lead {
+    @apply max-w-2xl text-lg leading-relaxed text-cream-200/75;
+  }
+  /* Clean cream card — the signature light surface on dark grounds */
+  .card-cream {
+    @apply rounded-3xl bg-cream-100 text-char-900 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-black/5;
+  }
+  /* Dark panel for consoles / secondary cards */
+  .card-dark {
+    @apply rounded-3xl bg-char-850 text-cream-100 ring-1 ring-white/[0.06];
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ember-500 px-6 py-3 text-sm font-bold text-char-950 shadow-[0_10px_30px_-10px_var(--color-ember-500)] transition hover:bg-ember-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-cream-50 ring-1 ring-cream-50/20 transition hover:bg-white/5 hover:ring-cream-50/40;
+  }
+  .btn-dark {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-char-900 px-5 py-2.5 text-sm font-bold text-cream-50 transition hover:bg-char-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap;
+  }
+  /* Use together with .chip, e.g. className="chip chip-ember" */
+  .chip-ember {
+    @apply bg-ember-500/15 text-ember-300 ring-1 ring-ember-500/30;
+  }
+  .chip-cream {
+    @apply bg-char-900/5 text-char-700 ring-1 ring-char-900/10;
+  }
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+  /* Subtle grain/glow backdrop for hero-like areas */
+  .ember-glow {
+    background:
+      radial-gradient(60% 50% at 70% 0%, rgb(226 105 30 / 0.22), transparent 70%),
+      radial-gradient(40% 40% at 0% 30%, rgb(226 105 30 / 0.08), transparent 70%);
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(255 251 245 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 251 245 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
