@@ -25,7 +25,8 @@ export default function CartBar() {
 
   const placed = (orderId) => {
     setOpen(false)
-    toast(`Order ${orderId} sent to the kitchen`, { tone: 'success', ms: 3200 })
+    // Placed, not dispatched: staff still send it to the kitchen (matches orderModel's "Order received").
+    toast(`Order ${orderId} placed. Staff will send it to the kitchen.`, { tone: 'success', ms: 3200 })
     g.setTab('order')
     afterRender(focusMainHeading)
   }

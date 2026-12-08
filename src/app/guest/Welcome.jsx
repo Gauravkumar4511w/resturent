@@ -47,13 +47,12 @@ export default function Welcome({ onDone }) {
       <div className="relative overflow-hidden bg-linear-to-b from-tomato-50 via-saffron-50/70 to-white">
         <div className="dot-grid absolute inset-0" aria-hidden="true" />
 
-        <div className="relative flex items-center gap-2.5 px-5 pt-4">
+        {/* Same logo slot as GuestHeader (1rem in, 14px down): the floating Demo button covers it exactly. */}
+        <div className="relative flex items-center gap-2.5 px-4 pt-3.5">
           <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-tomato-600 text-sm text-white" aria-hidden="true">
             🍛
           </span>
           <p className="min-w-0 flex-1 truncate text-xs font-bold text-ink-700">{restaurant} · Dine-in</p>
-          {/* room for the floating Demo button */}
-          <span className="w-16 shrink-0" aria-hidden="true" />
         </div>
 
         <div className="relative px-6 pt-9 pb-8 text-center">
