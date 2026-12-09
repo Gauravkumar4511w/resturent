@@ -226,7 +226,9 @@ function BillDetail({ t }) {
                   <button type="button" onClick={() => confirmPaid(p, by, 'sheet-bill-h')} className={`${BTN.basil} ${BTN.xs}`}>
                     <BadgeCheck className="size-3.5" aria-hidden="true" />
                     {CONFIRM_LABEL[p.method] ?? 'Confirm payment'}
-                    <span className="sr-only">: {formatINR(p.amount + p.tip)}</span>
+                    <span className="sr-only">
+                      : {p.guestName || 'Guest'}, {formatINR(p.amount + p.tip)}
+                    </span>
                   </button>
                 )}
               </div>

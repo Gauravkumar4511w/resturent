@@ -28,8 +28,11 @@ export function CountdownPanel({ order, settings }) {
   const totalCount = itemTotal(order.items)
   const speed = settings?.speed || 1
 
+  // Until staff send it, the countdown holds at the full quote (see orderEtaAt), so show a duration, not a clock.
+  const sent = Boolean(order.dispatchedAt)
   let clockLabel = 'Estimated ready'
-  let clock = estimatedReadyAt(order, settings)
+  let clock = estimatedReadyAt(order, settings, now)
+  if (!done && !sent) clockLabel = 'Ready in about'
   if (stage === 'ready') {
     clockLabel = 'Ready at'
     clock = times.ready ?? now
@@ -85,17 +88,23 @@ export function CountdownPanel({ order, settings }) {
       </div>
       <div className="min-w-0">
         <p className={`text-[10px] font-bold tracking-wider uppercase ${theme.label}`}>{clockLabel}</p>
-        <p className="mono mt-0.5 text-xl font-bold text-ink-900">{fmtTime(clock)}</p>
+        <p className="mono mt-0.5 text-xl font-bold text-ink-900">{!done && !sent ? `${order.etaMin} min` : fmtTime(clock)}</p>
         <p className="mt-1 text-xs leading-snug font-semibold text-ink-700">
           <span className="mono">{readyCount}</span> of <span className="mono">{totalCount}</span> items ready
         </p>
-        {!done && (
+        {!done && sent && (
           <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-ink-700">
             <span className="relative flex size-2" aria-hidden="true">
               <span className={`absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden ${theme.fill}`} />
               <span className={`relative size-2 rounded-full ${theme.fill}`} />
             </span>
             Live from the kitchen
+          </p>
+        )}
+        {!done && !sent && (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-ink-700">
+            <span className={`size-2 shrink-0 rounded-full ${theme.fill}`} aria-hidden="true" />
+            Timer starts when staff send it to the kitchen
           </p>
         )}
         {!done && speed > 1 && <p className="mt-1 text-[10px] font-semibold text-ink-500">Demo speed ×{speed}: the countdown is in kitchen minutes.</p>}
@@ -135,7 +144,8 @@ export function StageStepper({ order, settings }) {
           if (reached && t) timeText = fmtTime(t)
           else if (reached) timeText = 'Now'
           else if (s.id === 'ready') {
-            timeText = `~${fmtTime(estimatedReadyAt(order, settings))}`
+            // Before dispatch the ready clock would slide with the time, so give the quoted duration instead.
+            timeText = order.dispatchedAt ? `~${fmtTime(estimatedReadyAt(order, settings))}` : `~${order.etaMin} min`
             estimated = true
           }
           return (

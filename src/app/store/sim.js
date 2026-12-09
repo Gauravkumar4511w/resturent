@@ -74,7 +74,8 @@ export function tick(now = Date.now()) {
       for (const o of Object.values(s.orders)) {
         if (o.servedAt || s.sessions[o.sessionId]?.status === 'closed') continue
         // Staff take ~2 restaurant minutes to send it (never more than 20 s real time),
-        // the kitchen ~1 minute to start; the order's etaMin includes a 3-minute buffer for this.
+        // the kitchen ~1 minute to start; the order's etaMin includes a 3-minute buffer. The guest's
+        // countdown starts at dispatch (selectors.orderEtaAt), so the buffer is now just slack.
         if (!o.dispatchedAt && now - o.placedAt > Math.min(20_000, 2 * mm)) {
           o.dispatchedAt = now
           _logEvent(s, 'order:dispatched', o.table, `${staff()} sent ${o.id} to the kitchen (autopilot)`)

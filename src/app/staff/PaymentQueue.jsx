@@ -85,7 +85,7 @@ function PendingPayment({ p }) {
           <BadgeCheck className="size-4" aria-hidden="true" />
           {CONFIRM_LABEL[p.method] ?? 'Confirm payment'}
           <span className="sr-only">
-            : {tableName(p.table)}, {formatINR(collect)}
+            : {p.guestName || 'Guest'}, {tableName(p.table)}, {formatINR(collect)}
           </span>
         </button>
       </div>

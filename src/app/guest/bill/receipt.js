@@ -18,7 +18,9 @@ export function receiptSnapshot(bill, at, isMine) {
   const total = subtotal + tax
   const payments = bill.payments.filter((p) => p.at <= cutoff)
   const mine = payments.filter(isMine)
-  const paidAll = payments.reduce((s, p) => s + p.amount + p.tip, 0)
+  // Including tips. Cash / bank payments count as paid only once staff confirm them.
+  const paidAll = payments.filter((p) => p.status === 'paid').reduce((s, p) => s + p.amount + p.tip, 0)
+  const pendingAll = payments.filter((p) => p.status !== 'paid').reduce((s, p) => s + p.amount + p.tip, 0)
   const tips = payments.reduce((s, p) => s + p.tip, 0)
   const confirmed = payments.filter((p) => p.status === 'paid').reduce((s, p) => s + p.amount, 0)
   const covered = payments.reduce((s, p) => s + p.amount, 0)
@@ -37,7 +39,8 @@ export function receiptSnapshot(bill, at, isMine) {
     payments,
     mine,
     tips,
-    paidAll,
+    paidAll, // confirmed payments, including tips
+    pendingAll, // payments staff still have to confirm, including tips
     status, // 'paid' | 'waiting' (covered, staff still to confirm) | 'part'
     points,
     pointsPending,

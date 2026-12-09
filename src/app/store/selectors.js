@@ -48,14 +48,18 @@ export function orderStage(order) {
   return 'ordered'
 }
 
-/** When the kitchen expects the order to be ready (real ms timestamp). */
-export const orderEtaAt = (order, settings) => order.placedAt + order.etaMin * menuMinuteMs(settings)
+/**
+ * When the kitchen expects the order to be ready (real ms timestamp). The quote runs from when
+ * staff send the order to the kitchen; until then it holds at the full quote from `now`, so a
+ * slow hand-off never shows "any minute now" for food the kitchen hasn't seen yet.
+ */
+export const orderEtaAt = (order, settings, now) => (order.dispatchedAt ?? now) + order.etaMin * menuMinuteMs(settings)
 
 /** Remaining time in restaurant minutes, as ms for mmss() — scaled by demo speed. */
 export function orderRemainingMs(order, settings, now) {
   const stage = orderStage(order)
   if (stage === 'ready' || stage === 'served') return 0
-  return Math.max(0, orderEtaAt(order, settings) - now) * (settings?.speed || 1)
+  return Math.max(0, orderEtaAt(order, settings, now) - now) * (settings?.speed || 1)
 }
 
 /** Elapsed restaurant time since a timestamp, as ms (scaled by demo speed). */
