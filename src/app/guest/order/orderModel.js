@@ -103,9 +103,10 @@ export function stepTime(times, stageId) {
 
 /**
  * When the kitchen expects the order to be ready (real clock, follows the demo
- * speed, so it agrees with when the order actually turns ready).
+ * speed, so it agrees with when the order actually turns ready). Counts from
+ * dispatch; before that it's `now` + the full quote.
  */
-export const estimatedReadyAt = (order, settings) => orderEtaAt(order, settings)
+export const estimatedReadyAt = (order, settings, now) => orderEtaAt(order, settings, now)
 
 /** Total restaurant time the order was quoted, in ms (for the progress ring). */
 export const quotedMs = (order) => order.etaMin * MIN

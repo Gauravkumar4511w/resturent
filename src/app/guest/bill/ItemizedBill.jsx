@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { ChevronDown, CookingPot } from 'lucide-react'
 import { formatINR } from '../../../data/menu.js'
-import { TAX_RATE, fmtTime, orderStage } from '../../store/selectors.js'
+import { TAX_RATE, fmtTime, itemCount, orderStage } from '../../store/selectors.js'
 import { CARD, CARD_TITLE, COLLAPSED_LINES, MINI_LABEL } from './billCopy.js'
 import GuestAvatar, { SharedAvatar } from './GuestAvatar.jsx'
 import { lineTotal } from './split.js'
@@ -14,7 +14,9 @@ import { lineTotal } from './split.js'
 export default function ItemizedBill({ bill, guestsById, expanded, onToggle }) {
   const uid = useId()
   const listId = `${uid}-lines`
-  const total = bill.lines.length
+  // Rows drive the collapse; counts shown to guests are by quantity, like the order card ("2× Paneer Tikka" = 2 items).
+  const rows = bill.lines.length
+  const total = itemCount(bill.lines)
   const limit = expanded ? Infinity : COLLAPSED_LINES
 
   // Keep order groups, but only as many lines as the collapsed view allows.
@@ -27,7 +29,7 @@ export default function ItemizedBill({ bill, guestsById, expanded, onToggle }) {
     groups.push({ order: o, lines })
   }
 
-  const cookingItems = bill.orders.filter((o) => orderStage(o) !== 'served').reduce((n, o) => n + o.items.length, 0)
+  const cookingItems = bill.orders.filter((o) => orderStage(o) !== 'served').reduce((n, o) => n + itemCount(o.items), 0)
 
   return (
     <section aria-labelledby={`${uid}-title`} className={CARD}>
@@ -63,7 +65,7 @@ export default function ItemizedBill({ bill, guestsById, expanded, onToggle }) {
         ))}
       </ul>
 
-      {total > COLLAPSED_LINES && (
+      {rows > COLLAPSED_LINES && (
         <button
           type="button"
           aria-expanded={expanded}

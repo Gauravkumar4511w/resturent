@@ -127,6 +127,9 @@ export function AllergenBox({ ids, sources, note }) {
  * size: 'lg' (sheets) | 'sm' (cart rows)
  */
 export function QtyStepper({ value, onChange, label, min = 1, max = MAX_QTY, size = 'lg' }) {
+  // Buttons carry the item name too ("Increase quantity of Butter Chicken"), so a list of buttons
+  // or a voice command can tell one cart row's stepper from another's.
+  const what = label ? label.charAt(0).toLowerCase() + label.slice(1) : 'quantity'
   const btn =
     size === 'lg'
       ? 'size-11 text-ink-900 hover:bg-paper-2 disabled:text-ink-300 disabled:hover:bg-transparent'
@@ -135,7 +138,7 @@ export function QtyStepper({ value, onChange, label, min = 1, max = MAX_QTY, siz
     <div role="group" aria-label={label} className="inline-flex items-center rounded-full bg-white ring-1 ring-line-strong">
       <button
         type="button"
-        aria-label="Decrease quantity"
+        aria-label={`Decrease ${what}`}
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
         className={`grid cursor-pointer place-items-center rounded-full transition disabled:cursor-not-allowed ${btn}`}
@@ -147,7 +150,7 @@ export function QtyStepper({ value, onChange, label, min = 1, max = MAX_QTY, siz
       </output>
       <button
         type="button"
-        aria-label="Increase quantity"
+        aria-label={`Increase ${what}`}
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
         className={`grid cursor-pointer place-items-center rounded-full transition disabled:cursor-not-allowed ${btn}`}

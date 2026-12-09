@@ -70,7 +70,12 @@ export default function WaitStrip() {
           </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="text-sm font-bold text-ink-900">
-              {remaining > 0 ? (
+              {/* The countdown only starts once staff send the order (see orderEtaAt). */}
+              {!order.dispatchedAt ? (
+                <>
+                  Food ready in about <span className="mono text-base">{order.etaMin} min</span>
+                </>
+              ) : remaining > 0 ? (
                 <>
                   Food ready in{' '}
                   <span role="timer" className="mono text-base">

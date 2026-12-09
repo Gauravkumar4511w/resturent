@@ -143,6 +143,12 @@ export default function ReceiptEmail({ receipt, snap, restaurant, table, guestsB
               <span>Paid, including tips</span>
               <span className="mono">{formatINR(snap.paidAll)}</span>
             </p>
+            {snap.pendingAll > 0 && (
+              <p className="mt-1 flex justify-between gap-3 font-semibold text-saffron-700">
+                <span>Waiting for staff to confirm</span>
+                <span className="mono">{formatINR(snap.pendingAll)}</span>
+              </p>
+            )}
           </div>
         )}
 
