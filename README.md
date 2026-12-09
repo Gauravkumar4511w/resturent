@@ -1,4 +1,4 @@
-# EmberTable — landing page (v2, light theme)
+# EmberTable — landing page (v3, light "clay 3D")
 
 Marketing landing page for a dine-in restaurant platform, told from the **diner's side**:
 scan the table QR, order from the browser, track the food, play while you wait, call a
@@ -7,7 +7,13 @@ waiter in one tap, split the bill and get a digital receipt.
 Every feature section has a working, clickable demo. All restaurant data, figures and the
 demo-request form are fictional and demo-only — nothing is sent anywhere.
 
-The earlier dark design (v1) is kept in `archive/dark-v1/` for reference; it is not built.
+v3 is a full light redesign with 3D: a WebGL clay hero (three.js, procedural models — no model
+files), a 3D centrepiece for each of the dinner's three acts, demos on phones and screens with real
+CSS 3D depth that lean toward the pointer, and scroll-driven 3D entrances. three.js is lazy-loaded,
+renders only on screen, and falls back to still frames under `prefers-reduced-motion`.
+
+Earlier designs are kept for reference and are not built: v2 (light, flat) in `archive/light-v2/`,
+v1 (dark) in `archive/dark-v1/`.
 
 ## The app (`/app`)
 
@@ -41,10 +47,11 @@ npm run lint     # oxlint
 
 | Path | What |
 |------|------|
-| `REQUIREMENTS.md` | Every point of the brief, numbered (V, D1–D10, P, L) with the component that covers it |
-| `src/index.css` | Light design tokens (paper / ink / tomato + saffron, basil, ocean, plum tints) and shared classes |
-| `src/lib/tints.js` | Static Tailwind class sets per tint, so dynamic colours still compile |
-| `src/components/ui.jsx` | Shared primitives: `FeatureSection`, `PhoneFrame`, `GuestAppBar`, `WindowFrame`, `Reveal`, … |
-| `src/data/features.js` | The ten diner features (ids, numbers, icons, tints) used by the nav and overview |
-| `src/data/menu.js`, `src/data/table.js` | Demo menu, combos, payment methods, loyalty rules, and the Table 5 dinner |
-| `src/components/sections/` | Hero · FeatureOverview · QrOrdering · MenuBrowse · DishCustomize · OrderTracking · GuestWifi · Loyalty · MiniGames · WaiterCall · BillSplit · Receipt · ForRestaurants · FinalCTA |
+| `REQUIREMENTS.md` | Every point (V, T, D1–D10, P, L) numbered, with the file that covers it, plus the v3 design system in one page |
+| `src/index.css` | v2 tokens (still used by `/app`) and, at the end, the v3 block: Geist + Instrument Serif, clay shadows, tactile buttons, stages, scroll-driven 3D |
+| `src/landing/App.jsx` | Page order: hero → overview → Act I Order → Act II Wait → Act III Settle → for restaurants → demo |
+| `src/landing/ui/` | `primitives.jsx` (FeatureBlock, Stage, Phone3D, WindowFrame3D, Tilt/Depth, FloatCard…), `tints.js`, `Scene3D.jsx` (lazy WebGL) |
+| `src/landing/three/` | WebGL engine (`ThreeCanvas.jsx`, `engine.js`), the clay model kit (`kit.js`), canvas textures, `showcase.js`, scenes |
+| `src/landing/sections/` | Nav · Hero · overview · ActIntro · restaurants · demo · Footer |
+| `src/landing/features/` | The ten diner demos: qr · menu · customize · tracking · wifi · rewards · games · service · pay · receipt |
+| `src/data/` | Shared demo data (menu, Table 5's dinner, the ten features) — also used by `/app` |
