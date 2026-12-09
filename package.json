@@ -7,15 +7,26 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:android": "node --test 'src/android/**/*.test.js'",
+    "manuals": "node scripts/export-manuals.mjs",
+    "build:android": "vite build --config vite.android.config.js",
+    "android:sync": "npm run build:android && npx cap sync android",
+    "android:open": "npx cap open android"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
     "lucide-react": "^1.88.0",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

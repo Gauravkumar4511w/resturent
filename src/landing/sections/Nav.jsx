@@ -123,6 +123,10 @@ export default function Nav() {
             ))}
           </ul>
 
+          <a href="/android" className="btn-clay-light btn-sm hidden !py-2 xl:inline-flex">
+            Android app
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
           <a href="/app" className="btn-clay-light btn-sm ml-auto hidden !py-2 md:inline-flex lg:ml-0">
             Live app
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -178,12 +182,15 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-3">
+            <div className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
               <a href="#restaurants" onClick={close} className="btn-clay-light btn-sm">
                 For restaurants
               </a>
               <a href="/app" className="btn-clay-light btn-sm">
                 Open the live app
+              </a>
+              <a href="/android" className="btn-clay-light btn-sm">
+                Android app
               </a>
               <a href="#demo" onClick={close} className="btn-clay btn-sm">
                 Book a demo

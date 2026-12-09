@@ -6,6 +6,7 @@ import Logo3 from '../ui/Logo3.jsx'
 const RESTAURANT_LINKS = [
   { href: '#restaurants', label: 'Staff, kitchen & manager screens' },
   { href: '/app', label: 'Open the live app', external: true },
+  { href: '/android', label: 'EmberTable for Android', external: true },
   { href: '#demo', label: 'Book a demo' },
 ]
 

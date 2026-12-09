@@ -392,3 +392,25 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ==================================================================
+   EmberTable for Android (src/android) — same v3 clay tokens as the
+   landing page; this block only adds the app root and two keyframes.
+=================================================================== */
+@layer components {
+  .android-app {
+    @apply bg-canvas font-geist text-ink-700;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .android-app :is(h1, h2, h3, h4) {
+    @apply font-geist;
+  }
+}
+@keyframes sheetup {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: none; }
+}
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

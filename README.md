@@ -34,6 +34,24 @@ The **Demo** button on every app page switches views, toggles the autopilot (sim
 kitchen), changes the kitchen speed and resets the demo. `APP-REQUIREMENTS.md` maps every point
 to the screen that covers it.
 
+## The Android app (`/android`)
+
+**EmberTable for Android** — one app for diners and restaurant owners, in the same clay light theme.
+Diners: scan the table QR → menu, live order tracking, 5 multiplayer table games (with your table or
+table vs table), one-tap waiter, rewards, split & pay, receipt and rating. Owners: orders & kitchen,
+tables & requests, payments, menu manager with **AI menu scan** (photograph the printed menu → review →
+live), table QR codes, analytics, games and restaurant settings. Manuals for both are inside the app
+(top-bar **?**) and in `docs/`.
+
+| URL | View |
+|-----|------|
+| `/android` | Desktop showcase: several Android phones side by side, each an independent copy of the app |
+| `/android/app` | The app full screen (what a phone and the APK run). Demo owner PIN **2026** |
+
+Code in `src/android/` (contract: `src/android/README.md`), native project in `android/`, AI menu-scan
+server in `server/menu-ai/`. Build the APK and connect the AI key: see `ANDROID.md`.
+`npm run test:android` runs the store, game and manual tests.
+
 ## Run
 
 ```

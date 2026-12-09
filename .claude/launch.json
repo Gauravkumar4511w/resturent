@@ -4,14 +4,49 @@
     {
       "name": "landing",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort", "--host", "127.0.0.1"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort",
+        "--host",
+        "127.0.0.1"
+      ],
       "port": 5173
     },
     {
       "name": "landing-alt",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5180", "--strictPort", "--host", "127.0.0.1", "--bypass-lock"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5180",
+        "--strictPort",
+        "--host",
+        "127.0.0.1",
+        "--bypass-lock"
+      ],
       "port": 5180
+    },
+    {
+      "name": "android",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5190",
+        "--strictPort",
+        "--host",
+        "127.0.0.1",
+        "--bypass-lock"
+      ],
+      "port": 5190
     }
   ]
 }

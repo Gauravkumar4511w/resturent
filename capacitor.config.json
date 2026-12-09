@@ -1,0 +1,11 @@
+{
+  "appId": "app.embertable.android",
+  "appName": "EmberTable",
+  "webDir": "dist-android",
+  "android": {
+    "backgroundColor": "#faf6f0"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
