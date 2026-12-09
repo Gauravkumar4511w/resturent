@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@source not "../archive";
+
+/* ------------------------------------------------------------------
+   EmberTable v2 — light theme design tokens
+   Warm paper grounds, ink text, tomato as the brand accent, and four
+   soft "tint" families (saffron, basil, ocean, plum) that give each
+   diner feature its own colour. Every text/background pair used by
+   the shared classes below passes WCAG AA.
+------------------------------------------------------------------- */
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Grounds */
+  --color-paper: #fbf8f3; /* page background */
+  --color-paper-2: #f5efe6; /* alternate band / inset wells */
+  --color-line: #eae2d6; /* hairlines, card rings */
+  --color-line-strong: #dcd2c3; /* input borders, dividers that must be seen */
+
+  /* Ink (text) */
+  --color-ink-900: #1d1915; /* headings */
+  --color-ink-800: #2a241f;
+  --color-ink-700: #453d36; /* body copy */
+  --color-ink-500: #6e645b; /* muted copy — AA on paper & white */
+  --color-ink-400: #9a9087; /* decorative only, never for text that matters */
+  --color-ink-300: #c4bbb1;
+
+  /* Tomato — brand accent, primary actions */
+  --color-tomato-50: #fff1ec;
+  --color-tomato-100: #ffe0d5;
+  --color-tomato-200: #ffc2ae;
+  --color-tomato-300: #ff9b7d;
+  --color-tomato-400: #f8714b;
+  --color-tomato-500: #ee5228;
+  --color-tomato-600: #d3401a; /* white text on this = 4.65:1 */
+  --color-tomato-700: #a93115; /* tomato text on paper/white */
+  --color-tomato-800: #7f2611;
+
+  /* Saffron — warm yellow tint */
+  --color-saffron-50: #fff8e6;
+  --color-saffron-100: #ffedb8;
+  --color-saffron-200: #ffe08a;
+  --color-saffron-300: #ffd25e;
+  --color-saffron-400: #f7b32b;
+  --color-saffron-500: #e59a0b;
+  --color-saffron-700: #8a5a00;
+
+  /* Basil — green tint, success / "ready" */
+  --color-basil-50: #eef7ef;
+  --color-basil-100: #d6edd9;
+  --color-basil-200: #b3dcba;
+  --color-basil-300: #8ccb98;
+  --color-basil-500: #2f9e5a;
+  --color-basil-600: #23824a;
+  --color-basil-700: #1b6239;
+
+  /* Ocean — blue tint, info / tracking */
+  --color-ocean-50: #edf5fd;
+  --color-ocean-100: #d4e7fa;
+  --color-ocean-200: #b0d3f5;
+  --color-ocean-300: #8dbdf0;
+  --color-ocean-500: #2f7fd8;
+  --color-ocean-600: #2267b5;
+  --color-ocean-700: #1b4f8a;
+
+  /* Plum — violet tint, playful / games */
+  --color-plum-50: #f4f0fd;
+  --color-plum-100: #e6ddfb;
+  --color-plum-200: #d3c4f7;
+  --color-plum-300: #b9a4f2;
+  --color-plum-500: #7c5ce0;
+  --color-plum-600: #6845c7;
+  --color-plum-700: #523599;
+
+  --shadow-soft: 0 1px 2px rgb(29 25 21 / 0.04), 0 12px 32px -14px rgb(29 25 21 / 0.14);
+  --shadow-lift: 0 2px 6px rgb(29 25 21 / 0.04), 0 30px 70px -28px rgb(29 25 21 / 0.28);
+  --shadow-phone: 0 2px 8px rgb(29 25 21 / 0.06), 0 50px 100px -40px rgb(29 25 21 / 0.4);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulse-ring: pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(238 82 40 / 0.45); }
+    100% { box-shadow: 0 0 0 14px rgb(238 82 40 / 0); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color-scheme: light;
+  }
+  body {
+    @apply bg-paper font-sans text-ink-700 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink-900;
+  }
+  ::selection {
+    background: var(--color-tomato-200);
+    color: var(--color-ink-900);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-tomato-500);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Shared component classes — use these everywhere so the page reads
+   as one system. Extend with utilities; don't fork them per section.
+------------------------------------------------------------------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply relative py-20 md:py-28;
+  }
+  /* Small uppercase label above headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-tomato-700 uppercase;
+  }
+  .h-hero {
+    @apply font-display text-[2.6rem] leading-[1] font-bold tracking-[-0.035em] text-ink-900 sm:text-6xl lg:text-7xl;
+  }
+  .h-display {
+    @apply font-display text-[2.1rem] leading-[1.05] font-bold tracking-[-0.03em] text-ink-900 sm:text-5xl;
+  }
+  .h-card {
+    @apply font-display text-xl font-bold tracking-tight text-ink-900;
+  }
+  .lead {
+    @apply max-w-2xl text-lg leading-relaxed text-ink-500;
+  }
+  /* White card on paper — the default surface */
+  .card {
+    @apply rounded-3xl bg-white shadow-soft ring-1 ring-line;
+  }
+  /* Inset well inside a card */
+  .well {
+    @apply rounded-2xl bg-paper-2/70 ring-1 ring-line;
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-tomato-600 px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_var(--color-tomato-600)] transition hover:bg-tomato-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-ink-900 ring-1 ring-line-strong transition hover:bg-paper-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ink {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-ink-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap;
+  }
+  /* Neutral chip — combine: className="chip chip-neutral" */
+  .chip-neutral {
+    @apply bg-paper-2 text-ink-700 ring-1 ring-line;
+  }
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+  /* Soft dotted backdrop for hero-like areas */
+  .dot-grid {
+    background-image: radial-gradient(rgb(29 25 21 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  /* Thin custom scrollbar for scroll areas inside mock-ups */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

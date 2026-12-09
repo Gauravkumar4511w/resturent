@@ -194,6 +194,194 @@
   }
 }
 
+/* ==================================================================
+   EmberTable v3 — "clay 3D" landing page (light)
+   Additive: everything above is still used by the /app screens.
+   Landing-only tokens: Geist + Instrument Serif, canvas grounds,
+   clay shadows, tactile 3D buttons, stage panels and scroll-driven
+   3D entrances. Brand tints (tomato/saffron/basil/ocean/plum) are shared.
+=================================================================== */
+@theme {
+  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-gmono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #faf6f0; /* v3 page ground */
+  --color-canvas-2: #f3ede3; /* insets, alt bands */
+  --color-canvas-3: #ebe3d6;
+
+  --shadow-clay: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -2px 0 rgb(29 25 21 / 0.035), 0 1px 2px rgb(29 25 21 / 0.05), 0 18px 40px -18px rgb(29 25 21 / 0.22);
+  --shadow-clay-lg: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 6px rgb(29 25 21 / 0.05), 0 44px 90px -40px rgb(29 25 21 / 0.34);
+  --shadow-float: 0 28px 56px -22px rgb(29 25 21 / 0.3), 0 8px 18px -10px rgb(29 25 21 / 0.14);
+
+  --animate-bob: bob 6s ease-in-out infinite;
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+
+  @keyframes bob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--bob-r, 0deg)); }
+    50% { transform: translate3d(0, -10px, 0) rotate(calc(var(--bob-r, 0deg) * -1)); }
+  }
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+@layer components {
+  /* Root wrapper of the landing page (sets the v3 font + ground). */
+  .landing {
+    @apply bg-canvas font-geist text-ink-700;
+  }
+  .landing :is(h1, h2, h3, h4) {
+    @apply font-geist;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-10;
+  }
+  /* Small rounded label above headings */
+  .kicker {
+    @apply inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-1.5 font-gmono text-[11px] font-semibold tracking-[0.14em] text-ink-700 uppercase shadow-clay ring-1 ring-line backdrop-blur;
+  }
+  .t-hero {
+    @apply text-[2.7rem] leading-[0.98] font-extrabold tracking-[-0.045em] text-balance text-ink-900 sm:text-7xl lg:text-[5.2rem];
+  }
+  .t-display {
+    @apply text-[2.2rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance text-ink-900 sm:text-5xl lg:text-[3.6rem];
+  }
+  .t-title {
+    @apply text-xl font-bold tracking-[-0.02em] text-ink-900;
+  }
+  .t-lead {
+    @apply text-lg leading-relaxed text-pretty text-ink-500 sm:text-[1.2rem];
+  }
+  /* Italic serif accent inside a heavy sans heading: <em className="accent">…</em> */
+  .accent {
+    @apply font-serif font-normal tracking-[-0.01em] italic;
+  }
+  .gmono {
+    @apply font-gmono tabular-nums;
+  }
+  /* Raised white clay surface */
+  .clay {
+    @apply rounded-3xl bg-white shadow-clay ring-1 ring-line/70;
+  }
+  /* Frosted glass surface (floating cards, nav) */
+  .glass {
+    @apply bg-white/75 shadow-float ring-1 ring-white/70 backdrop-blur-xl backdrop-saturate-150;
+  }
+  /* Big rounded stage panel that hosts a feature demo (add a tint bg from TINT3[t].stage) */
+  .stage {
+    @apply relative isolate overflow-hidden rounded-[2rem] ring-1 ring-black/[0.04] sm:rounded-[2.75rem];
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 rgb(29 25 21 / 0.04), 0 50px 90px -50px rgb(29 25 21 / 0.35);
+  }
+  /* Perspective floor grid inside a stage (decorative) */
+  .stage-floor {
+    @apply pointer-events-none absolute inset-x-[-30%] bottom-[-35%] h-[85%];
+    background-image:
+      linear-gradient(to right, var(--grid, rgb(29 25 21 / 0.08)) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid, rgb(29 25 21 / 0.08)) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(700px) rotateX(62deg);
+    transform-origin: 50% 0%;
+    mask-image: linear-gradient(to bottom, transparent, black 30%, black 55%, transparent 95%);
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap;
+  }
+
+  /* Tactile 3D buttons: a raised edge that presses down on click. */
+  .btn-clay,
+  .btn-clay-light,
+  .btn-clay-ink {
+    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-50;
+    transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-clay {
+    @apply text-white;
+    background: linear-gradient(180deg, var(--color-tomato-600) 0%, #c23a17 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), 0 5px 0 var(--color-tomato-800), 0 16px 26px -10px rgb(211 64 26 / 0.6);
+  }
+  .btn-clay-light {
+    @apply text-ink-900;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f3ec 100%);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--color-line-strong), 0 5px 0 var(--color-line-strong), 0 16px 26px -12px rgb(29 25 21 / 0.25);
+  }
+  .btn-clay-ink {
+    @apply text-white;
+    background: linear-gradient(180deg, var(--color-ink-700) 0%, var(--color-ink-900) 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 5px 0 #000, 0 16px 26px -12px rgb(29 25 21 / 0.5);
+  }
+  .btn-clay:not(:disabled):hover,
+  .btn-clay-light:not(:disabled):hover,
+  .btn-clay-ink:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+  .btn-clay:not(:disabled):active {
+    transform: translateY(4px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), 0 1px 0 var(--color-tomato-800), 0 6px 12px -6px rgb(211 64 26 / 0.5);
+  }
+  .btn-clay-light:not(:disabled):active {
+    transform: translateY(4px);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--color-line-strong), 0 1px 0 var(--color-line-strong), 0 6px 12px -8px rgb(29 25 21 / 0.25);
+  }
+  .btn-clay-ink:not(:disabled):active {
+    transform: translateY(4px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 0 #000, 0 6px 12px -8px rgb(29 25 21 / 0.5);
+  }
+  .btn-sm {
+    @apply px-4 py-2.5 text-sm;
+  }
+
+  /* Extruded 3D text: stacked text-shadows give the letters depth.
+     Override --d1/--d2/--d3 for other tints. */
+  .text-3d {
+    text-shadow:
+      0 1px 0 var(--d1, #f6cdb9),
+      0 2px 0 var(--d1, #f6cdb9),
+      0 3px 0 var(--d2, #eeb398),
+      0 4px 0 var(--d2, #eeb398),
+      0 5px 0 var(--d3, #e39a7a),
+      0 6px 0 var(--d3, #e39a7a),
+      0 18px 26px rgb(29 25 21 / 0.18);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scroll-driven 3D entrances (progressive enhancement: browsers without
+   view timelines, and reduced-motion users, simply see the final state).
+   Ranges are fixed scroll distances from the moment the top edge enters, so
+   even very tall stages have settled by the time their top is mid-screen. */
+@keyframes sd-rise {
+  from { opacity: 0.15; transform: translate3d(0, 56px, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sd-tilt {
+  from { opacity: 0.6; transform: perspective(1600px) rotateX(20deg) translate3d(0, 70px, -50px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sd-swing-l {
+  from { opacity: 0.4; transform: perspective(1400px) rotateY(20deg) translate3d(-36px, 24px, -60px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sd-swing-r {
+  from { opacity: 0.4; transform: perspective(1400px) rotateY(-20deg) translate3d(36px, 24px, -60px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-rise { animation: sd-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 300px; }
+    .sd-tilt { animation: sd-tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 380px; }
+    .sd-swing-l { animation: sd-swing-l linear both; animation-timeline: view(); animation-range: entry 0% entry 340px; }
+    .sd-swing-r { animation: sd-swing-r linear both; animation-timeline: view(); animation-range: entry 0% entry 340px; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
